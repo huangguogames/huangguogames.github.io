@@ -99,3 +99,16 @@ a, a:active, a:hover, a:focus, a:visited{
     margin-left: 5px;
     line-height: 30px;
 }
+
+/* Huangguo Games responsive refinements */
+.brand img {
+    display: block;
+    height: auto;
+    max-width: min(220px, 80vw);
+}
+.field ul {
+    width: 100%;
+}
+.field a {
+    overflow-wrap: anywhere;
+}
