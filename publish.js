@@ -1,15 +1,44 @@
-// Huangguo Games official address page
-var officialUrl = 'https://huangguo.games/';
+// Huangguo Games address publishing page
+// Latest addresses use a random prefix with a fixed domain suffix.
+var domain = 'vbgednmt.cc';
+
+var subdomains = [
+    'thu', 'pku', 'fdu', 'sjtu', 'zju', 'nju', 'xmu', 'sysu', 'whu',
+    'jlu', 'scu', 'ruc', 'bnu', 'nku', 'tju', 'sdu', 'hust', 'xjtu', 'hit'
+];
+
+function getRandomSubdomain() {
+    var index = Math.floor(Math.random() * subdomains.length);
+    return subdomains[index];
+}
+
+function getNewestUrls(count) {
+    // Shuffle a copy so the three displayed prefixes are random and unique.
+    var pool = subdomains.slice();
+    for (var i = pool.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var temp = pool[i];
+        pool[i] = pool[j];
+        pool[j] = temp;
+    }
+    return pool.slice(0, count).map(function (prefix) {
+        return 'https://' + prefix + '.' + domain + '/';
+    });
+}
+
+var newestUrls = getNewestUrls(3);
 var backupUrls = [
     'https://huangguogames.github.io/',
     'https://huangguogames.pages.dev/'
 ];
 var officialEmail = 'huangguogame@gmail.com';
-
+var foreverUrls = [
+    'https://huangguo.games/'
+];
 var notices = [
-    '请认准黄果游戏官方域名 huangguo.games，谨防仿冒网站。',
-    '建议将本页面加入浏览器收藏夹，方便以后快速找到官方入口。',
-    '访问网站时请确认使用 https:// 安全连接。'
+    '我们推荐 PC 和 Android 用户使用 Chrome 浏览器访问；iPhone 用户建议使用 Safari 浏览器访问。',
+    '请通过本页面提供的最新地址或备用入口访问黄果游戏，并留意网址是否正确。',
+    '建议收藏本页面，方便以后快速找到黄果游戏的最新地址。'
 ];
 
 function createFieldElem(option) {
@@ -55,40 +84,40 @@ window.addEventListener('DOMContentLoaded', function () {
     logoElem.className = 'brand';
     logoElem.id = 'logo';
     var logoImg = document.createElement('img');
-    logoImg.src = 'logo.png?v=4';
+    logoImg.src = 'logo.png?v=5';
     logoImg.alt = '黄果游戏 HUANGGUO GAMES';
     logoImg.width = 180;
     logoElem.appendChild(logoImg);
     mainElem.appendChild(logoElem);
 
+    // Keep the original page structure: logo + six information cards.
     mainElem.appendChild(createFieldElem({
-        title: 'Ctrl+D 收藏此页，方便下次访问',
+        title: 'Ctrl+D 收藏此页，永不迷路',
         items: [],
-        text: '建议收藏黄果游戏官方地址发布页'
+        text: '建议收藏黄果游戏地址发布页'
     }));
 
     mainElem.appendChild(createFieldElem({
-        title: '官方主站',
-        items: [officialUrl],
-        text: '黄果游戏官方网站，请认准官方域名'
+        title: '最新地址',
+        items: newestUrls,
+        text: '请使用 https:// 协议访问黄果游戏'
     }));
 
     mainElem.appendChild(createFieldElem({
-        title: '备用访问入口',
+        title: '由于风控原因，网址可能无法访问\n务必保存下面所有地址发布页',
         items: backupUrls,
-        text: '主站无法访问时，可尝试以上备用入口'
+        text: '主入口无法访问时，可尝试以上备用入口'
     }));
 
     mainElem.appendChild(createFieldElem({
-        title: '官方联系邮箱',
+        title: '发送邮件获得最新地址',
         items: [officialEmail],
-        plainText: true,
-        text: '如需联系黄果游戏，请发送邮件至以上地址'
+        plainText: true
     }));
 
     mainElem.appendChild(createFieldElem({
         title: '永久地址',
-        items: [officialUrl]
+        items: foreverUrls
     }));
 
     mainElem.appendChild(createFieldElem({
