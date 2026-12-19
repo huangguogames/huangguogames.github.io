@@ -1,6 +1,6 @@
 // Huangguo Games address publishing page
 // Latest addresses use a random prefix with a fixed domain suffix.
-var domain = 'hysaumip.cc';
+var domain = 'ebnktttpspj.cc';
 
 var subdomains = [
     'thu', 'pku', 'fdu', 'sjtu', 'zju', 'nju', 'xmu', 'sysu', 'whu',
