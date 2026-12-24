@@ -33,7 +33,8 @@ var backupUrls = [
 ];
 var officialEmail = 'huangguogame@gmail.com';
 var foreverUrls = [
-    'https://huangguo.games/'
+    'https://huangguo.games/',
+    'https://hggame1.com/'
 ];
 var notices = [
     '我们推荐 PC 和 Android 用户使用 Chrome 浏览器访问；iPhone 用户建议使用 Safari 浏览器访问。',
