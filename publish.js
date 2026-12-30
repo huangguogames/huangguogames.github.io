@@ -1,6 +1,6 @@
 // Huangguo Games address publishing page
 // Latest addresses use a random prefix with a fixed domain suffix.
-var domain = 'pmnupfpdj.cc';
+var domain = 'cfqmmrxwp.cc';
 
 var subdomains = [
     'thu', 'pku', 'fdu', 'sjtu', 'zju', 'nju', 'xmu', 'sysu', 'whu',
@@ -34,7 +34,7 @@ var backupUrls = [
 var officialEmail = 'huangguogame@gmail.com';
 var foreverUrls = [
     'https://huangguo.games/',
-    'https://hggame1.com/'
+    'https://hggame3.com/'
 ];
 var notices = [
     '我们推荐 PC 和 Android 用户使用 Chrome 浏览器访问；iPhone 用户建议使用 Safari 浏览器访问。',
